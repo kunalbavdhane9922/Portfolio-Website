@@ -37,6 +37,7 @@ export interface SystemArchitecture {
   subtitle: string;
   badge: string;
   description: string;
+  svgPath?: string;
   metrics: Metric[];
   nodes: ArchNode[];
   flowSteps: FlowStep[];
@@ -50,6 +51,7 @@ export const architecturesData: Record<string, SystemArchitecture> = {
     subtitle: "AI Workforce Orchestration & Vector Governance Infrastructure",
     badge: "Event-Driven & Vector-Native",
     description: "Multi-tenant AI enterprise orchestration platform supporting decentralized agent workflows, asynchronous prompt streaming, and hybrid relational + vector search persistence.",
+    svgPath: "/kyrti_architecutre.svg",
     metrics: [
       { label: "Sub-50ms", value: "Vector Latency", description: "Qdrant HNSW indexing for rapid semantic context retrieval" },
       { label: "10,000+", value: "Events / Sec", description: "Kafka distributed topic throughput for async agent tasks" },
@@ -173,6 +175,7 @@ export const architecturesData: Record<string, SystemArchitecture> = {
     subtitle: "Asynchronous Background Processing & Aggregated Analytics Architecture",
     badge: "Async Queue & Aggregation Pipeline",
     description: "Full-stack analytics engine processing student coding submissions, running background sync jobs via Redis + BullMQ, and presenting real-time DSA growth dashboards.",
+    svgPath: "/leetcode_dsa_system_architecture.svg",
     metrics: [
       { label: "60%", value: "Latency Reduction", description: "Achieved via MongoDB aggregation pipeline optimizations" },
       { label: "100%", value: "Non-Blocking UI", description: "Background BullMQ job workers handle heavy external LeetCode scraping" },
@@ -286,6 +289,7 @@ export const architecturesData: Record<string, SystemArchitecture> = {
     subtitle: "High-Performance Low-Latency Microservices Infrastructure",
     badge: "Sub-10ms Latency & Cache-Aside",
     description: "Stateless microservice architecture designed for ultra-high throughput URL shortening and instant redirection with Base62 encoding and cache-aside optimization.",
+    svgPath: "/scalable_url_redirection_system_architecture.svg",
     metrics: [
       { label: "< 10ms", value: "Redirect Latency", description: "Cache-hit response time delivered directly from Redis" },
       { label: "95%+", value: "Cache Hit Ratio", description: "Optimized cache-aside strategy for viral short URLs" },

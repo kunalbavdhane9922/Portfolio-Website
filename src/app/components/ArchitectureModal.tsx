@@ -30,7 +30,14 @@ import {
   Info, 
   Check, 
   Sparkles,
-  Maximize2
+  ZoomIn,
+  ZoomOut,
+  RotateCcw,
+  Sun,
+  Moon,
+  Clock,
+  ExternalLink,
+  FileCode2
 } from "lucide-react";
 
 interface ArchitectureModalProps {
@@ -64,11 +71,26 @@ const iconMap: Record<string, React.ElementType> = {
 
 export function ArchitectureModal({ architecture, isOpen, onClose }: ArchitectureModalProps) {
   const [selectedNode, setSelectedNode] = useState<ArchNode | null>(null);
+  const [zoomLevel, setZoomLevel] = useState<number>(1);
+  const [bgMode, setBgMode] = useState<"dark" | "light" | "neutral">("dark");
+  const [svgError, setSvgError] = useState<boolean>(false);
 
   if (!architecture) return null;
 
-  // Set default selected node when modal opens or architecture changes
   const activeNode = selectedNode || architecture.nodes[0];
+  const hasSvg = Boolean(architecture.svgPath) && !svgError;
+
+  const handleZoomIn = () => setZoomLevel((prev) => Math.min(prev + 0.25, 2.5));
+  const handleZoomOut = () => setZoomLevel((prev) => Math.max(prev - 0.25, 0.5));
+  const handleResetZoom = () => setZoomLevel(1);
+
+  const getBgClass = () => {
+    switch (bgMode) {
+      case "light": return "bg-white text-slate-900 border-slate-200";
+      case "neutral": return "bg-slate-900 text-slate-100 border-slate-800";
+      default: return "bg-[#0b0f19] text-slate-100 border-slate-800/80";
+    }
+  };
 
   const getNodeBadgeColor = (type: ArchNode["type"]) => {
     switch (type) {
@@ -83,34 +105,26 @@ export function ArchitectureModal({ architecture, isOpen, onClose }: Architectur
     }
   };
 
-  const getNodeGlowColor = (type: ArchNode["type"]) => {
-    switch (type) {
-      case "client": return "hover:border-blue-500 hover:shadow-blue-500/20";
-      case "gateway": return "hover:border-purple-500 hover:shadow-purple-500/20";
-      case "service": return "hover:border-emerald-500 hover:shadow-emerald-500/20";
-      case "broker": return "hover:border-amber-500 hover:shadow-amber-500/20";
-      case "database": return "hover:border-cyan-500 hover:shadow-cyan-500/20";
-      case "ai":
-      case "ml": return "hover:border-pink-500 hover:shadow-pink-500/20";
-      default: return "hover:border-primary hover:shadow-primary/20";
-    }
-  };
-
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto p-0 gap-0 bg-background/95 backdrop-blur-xl border border-primary/20 shadow-2xl">
-        {/* Top Header Banner */}
-        <div className="p-6 bg-gradient-to-r from-primary/10 via-background to-secondary/20 border-b border-border/60 relative overflow-hidden">
+      <DialogContent className="max-w-5xl max-h-[92vh] overflow-y-auto p-0 gap-0 bg-background/98 backdrop-blur-2xl border border-primary/20 shadow-2xl">
+        {/* Header Banner */}
+        <div className="p-5 md:p-6 bg-gradient-to-r from-primary/10 via-background to-secondary/20 border-b border-border/60 relative overflow-hidden">
           <div className="absolute -right-10 -top-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+          
           <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
             <Badge variant="outline" className="gap-1.5 px-3 py-1 bg-primary/10 text-primary border-primary/30 text-xs font-semibold uppercase tracking-wider">
               <Network className="w-3.5 h-3.5" />
               {architecture.badge}
             </Badge>
-            <span className="text-xs font-mono text-muted-foreground flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" /> Click nodes to inspect specs
-            </span>
+
+            {hasSvg && (
+              <Badge variant="secondary" className="gap-1 px-2.5 py-0.5 text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                <CheckCircle2 className="w-3.5 h-3.5" /> SVG Diagram Ready
+              </Badge>
+            )}
           </div>
+
           <DialogHeader>
             <DialogTitle className="text-2xl md:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-foreground via-foreground/90 to-muted-foreground bg-clip-text text-transparent">
               {architecture.title}
@@ -121,12 +135,12 @@ export function ArchitectureModal({ architecture, isOpen, onClose }: Architectur
           </DialogHeader>
 
           {/* Quick Metrics Bar */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
             {architecture.metrics.map((m, idx) => (
-              <div key={idx} className="p-3 rounded-lg bg-card/60 border border-border/50 backdrop-blur-sm flex flex-col justify-center">
-                <span className="text-xs text-muted-foreground font-medium">{m.description}</span>
+              <div key={idx} className="p-2.5 rounded-lg bg-card/70 border border-border/50 backdrop-blur-sm flex flex-col justify-center">
+                <span className="text-[11px] text-muted-foreground font-medium">{m.description}</span>
                 <div className="flex items-baseline gap-2 mt-0.5">
-                  <span className="text-lg font-bold text-primary">{m.label}</span>
+                  <span className="text-base font-bold text-primary">{m.label}</span>
                   <span className="text-xs font-semibold text-foreground">{m.value}</span>
                 </div>
               </div>
@@ -134,51 +148,147 @@ export function ArchitectureModal({ architecture, isOpen, onClose }: Architectur
           </div>
         </div>
 
-        {/* Tabbed Content Section */}
-        <div className="p-6">
-          <Tabs defaultValue="diagram" className="w-full">
-            <TabsList className="grid grid-cols-3 w-full max-w-md mx-auto mb-6 bg-secondary/40 p-1 rounded-xl">
-              <TabsTrigger value="diagram" className="text-xs sm:text-sm font-medium">
-                Visual Flow
-              </TabsTrigger>
-              <TabsTrigger value="pipeline" className="text-xs sm:text-sm font-medium">
-                Data Pipeline
-              </TabsTrigger>
-              <TabsTrigger value="decisions" className="text-xs sm:text-sm font-medium">
-                Trade-Offs
-              </TabsTrigger>
-            </TabsList>
+        {/* Modal Main Body */}
+        <div className="p-5 md:p-6 space-y-6">
+          <Tabs defaultValue={hasSvg ? "svg" : "specs"} className="w-full">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-border/40 pb-3">
+              <TabsList className="bg-secondary/40 p-1 rounded-xl">
+                {hasSvg && (
+                  <TabsTrigger value="svg" className="text-xs sm:text-sm font-medium gap-1.5 px-4">
+                    <FileCode2 className="w-4 h-4 text-primary" /> Architecture Diagram (SVG)
+                  </TabsTrigger>
+                )}
+                <TabsTrigger value="specs" className="text-xs sm:text-sm font-medium gap-1.5 px-4">
+                  <Layers className="w-4 h-4" /> System Specs & Flow
+                </TabsTrigger>
+                <TabsTrigger value="decisions" className="text-xs sm:text-sm font-medium gap-1.5 px-4">
+                  <Info className="w-4 h-4" /> Engineering Decisions
+                </TabsTrigger>
+              </TabsList>
 
-            {/* TAB 1: VISUAL ARCHITECTURE DIAGRAM */}
-            <TabsContent value="diagram" className="space-y-6 mt-0 focus-visible:outline-none">
+              {/* Viewport Control Bar (only active when viewing SVG) */}
+              {hasSvg && (
+                <div className="flex items-center gap-1.5 bg-secondary/30 p-1 rounded-lg border border-border/40">
+                  <span className="text-xs font-mono text-muted-foreground px-2">
+                    {Math.round(zoomLevel * 100)}%
+                  </span>
+                  <Button variant="ghost" size="icon" className="h-7 w-7" onClick={handleZoomOut} title="Zoom Out">
+                    <ZoomOut className="w-3.5 h-3.5" />
+                  </Button>
+                  <Button variant="ghost" size="icon" className="h-7 w-7" onClick={handleZoomIn} title="Zoom In">
+                    <ZoomIn className="w-3.5 h-3.5" />
+                  </Button>
+                  <Button variant="ghost" size="icon" className="h-7 w-7" onClick={handleResetZoom} title="Reset Zoom">
+                    <RotateCcw className="w-3.5 h-3.5" />
+                  </Button>
+                  <div className="w-px h-4 bg-border/60 mx-1" />
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className="h-7 w-7" 
+                    onClick={() => setBgMode(bgMode === "dark" ? "light" : bgMode === "light" ? "neutral" : "dark")} 
+                    title="Toggle Canvas Background Contrast"
+                  >
+                    {bgMode === "light" ? <Sun className="w-3.5 h-3.5 text-amber-500" /> : <Moon className="w-3.5 h-3.5 text-primary" />}
+                  </Button>
+                  {architecture.svgPath && (
+                    <Button variant="ghost" size="icon" className="h-7 w-7" asChild title="Open raw SVG in tab">
+                      <a href={architecture.svgPath} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    </Button>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* TAB 1: PUBLIC SVG DIAGRAM VIEW */}
+            {hasSvg ? (
+              <TabsContent value="svg" className="mt-0 focus-visible:outline-none">
+                <div className={`p-4 rounded-xl border transition-all duration-300 shadow-inner overflow-hidden flex items-center justify-center min-h-[420px] max-h-[600px] relative ${getBgClass()}`}>
+                  <div className="w-full h-full overflow-auto flex items-center justify-center p-2 custom-scrollbar">
+                    <div 
+                      className="transition-transform duration-300 origin-center flex items-center justify-center"
+                      style={{ transform: `scale(${zoomLevel})` }}
+                    >
+                      <img
+                        src={architecture.svgPath}
+                        alt={`${architecture.title} Architecture Diagram`}
+                        className="max-w-full h-auto object-contain rounded drop-shadow-md"
+                        onError={() => setSvgError(true)}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="absolute bottom-3 left-3 bg-background/80 backdrop-blur-md px-3 py-1.5 rounded-lg border border-border/50 text-[11px] text-muted-foreground flex items-center gap-2 pointer-events-none">
+                    <Sparkles className="w-3.5 h-3.5 text-primary" />
+                    <span>Vector High-Definition System Architecture</span>
+                  </div>
+                </div>
+              </TabsContent>
+            ) : (
+              /* COMING SOON FALLBACK VIEW WHEN SVG IS NOT PRESENT */
+              <TabsContent value="svg" className="mt-0 focus-visible:outline-none">
+                <div className="p-10 rounded-xl border border-dashed border-primary/30 bg-secondary/10 flex flex-col items-center justify-center text-center space-y-4 min-h-[380px]">
+                  <div className="p-4 rounded-full bg-primary/10 text-primary border border-primary/20 shadow-lg animate-pulse">
+                    <Clock className="w-10 h-10" />
+                  </div>
+                  <div className="space-y-2 max-w-md">
+                    <Badge variant="outline" className="bg-amber-500/10 text-amber-400 border-amber-500/30 uppercase text-[11px] font-mono px-3 py-0.5">
+                      Architecture Diagram Coming Soon
+                    </Badge>
+                    <h3 className="text-xl font-bold text-foreground">
+                      Visual SVG Blueprint Under Refinement
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      The official SVG architecture diagram for <strong className="text-foreground">{architecture.title}</strong> is currently being formatted. You can inspect the complete interactive node specifications and data flow sequence below!
+                    </p>
+                  </div>
+                  <div className="pt-2">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="gap-2 border-primary/40 hover:bg-primary/10"
+                      onClick={() => {
+                        const tabsBtn = document.querySelector('[data-state="inactive"][value="specs"]') as HTMLButtonElement;
+                        if (tabsBtn) tabsBtn.click();
+                      }}
+                    >
+                      <Layers className="w-4 h-4 text-primary" /> View Interactive Node Specifications
+                    </Button>
+                  </div>
+                </div>
+              </TabsContent>
+            )}
+
+            {/* TAB 2: SYSTEM SPECS & NODE FLOW */}
+            <TabsContent value="specs" className="space-y-6 mt-0 focus-visible:outline-none">
               <div className="p-4 rounded-xl bg-secondary/10 border border-border/40 space-y-4">
                 <div className="flex items-center justify-between text-xs text-muted-foreground border-b border-border/30 pb-2">
                   <span className="font-semibold uppercase tracking-wider text-foreground/80 flex items-center gap-1.5">
-                    <Layers className="w-4 h-4 text-primary" /> System Topology & Components
+                    <Layers className="w-4 h-4 text-primary" /> Component Topology
                   </span>
-                  <span>{architecture.nodes.length} Components Connected</span>
+                  <span>{architecture.nodes.length} Components Detailed</span>
                 </div>
 
-                {/* Nodes Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                   {architecture.nodes.map((node) => {
                     const IconComp = iconMap[node.iconName] || Network;
                     const isSelected = activeNode.id === node.id;
                     const badgeClass = getNodeBadgeColor(node.type);
-                    const glowClass = getNodeGlowColor(node.type);
 
                     return (
                       <button
                         key={node.id}
                         onClick={() => setSelectedNode(node)}
-                        className={`text-left p-3.5 rounded-xl border transition-all duration-200 shadow-sm flex flex-col justify-between cursor-pointer relative overflow-hidden group ${
+                        className={`text-left p-3.5 rounded-xl border transition-all duration-200 flex flex-col justify-between cursor-pointer relative overflow-hidden ${
                           isSelected
                             ? "bg-primary/10 border-primary ring-2 ring-primary/30 shadow-md scale-[1.02]"
-                            : `bg-card hover:bg-card/80 border-border/60 ${glowClass}`
+                            : "bg-card hover:bg-card/80 border-border/60 hover:border-primary/40"
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2 mb-2">
-                          <div className={`p-2 rounded-lg ${isSelected ? "bg-primary text-primary-foreground" : "bg-secondary text-foreground group-hover:text-primary transition-colors"}`}>
+                          <div className={`p-2 rounded-lg ${isSelected ? "bg-primary text-primary-foreground" : "bg-secondary text-foreground"}`}>
                             <IconComp className="w-5 h-5" />
                           </div>
                           <Badge variant="outline" className={`text-[10px] uppercase font-mono px-2 py-0.5 border ${badgeClass}`}>
@@ -186,7 +296,7 @@ export function ArchitectureModal({ architecture, isOpen, onClose }: Architectur
                           </Badge>
                         </div>
                         <div>
-                          <h4 className="text-sm font-bold text-foreground leading-tight group-hover:text-primary transition-colors">
+                          <h4 className="text-sm font-bold text-foreground leading-tight">
                             {node.name}
                           </h4>
                           <span className="text-[11px] font-mono text-muted-foreground mt-0.5 block truncate">
@@ -199,10 +309,9 @@ export function ArchitectureModal({ architecture, isOpen, onClose }: Architectur
                 </div>
               </div>
 
-              {/* Selected Node Details Drawer */}
+              {/* Selected Node Drawer */}
               {activeNode && (
-                <div className="p-5 rounded-xl bg-card border border-primary/30 shadow-lg space-y-3 relative overflow-hidden transition-all duration-300">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl pointer-events-none" />
+                <div className="p-5 rounded-xl bg-card border border-primary/30 shadow-lg space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/40 pb-3">
                     <div className="flex items-center gap-2.5">
                       {(() => {
@@ -229,7 +338,7 @@ export function ArchitectureModal({ architecture, isOpen, onClose }: Architectur
 
                   <div className="pt-2">
                     <span className="text-xs font-semibold text-foreground uppercase tracking-wider block mb-2">
-                      Key Architectural Responsibilities:
+                      Key Responsibilities:
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       {activeNode.keyFeatures.map((feat, fIdx) => (
@@ -242,40 +351,6 @@ export function ArchitectureModal({ architecture, isOpen, onClose }: Architectur
                   </div>
                 </div>
               )}
-            </TabsContent>
-
-            {/* TAB 2: DATA PIPELINE SEQUENCE */}
-            <TabsContent value="pipeline" className="space-y-4 mt-0 focus-visible:outline-none">
-              <div className="text-xs text-muted-foreground mb-4">
-                Sequential execution flow showing data payload movement across nodes:
-              </div>
-              <div className="space-y-3">
-                {architecture.flowSteps.map((step) => (
-                  <div key={step.step} className="p-4 rounded-xl bg-card border border-border/60 hover:border-primary/40 transition-all shadow-sm">
-                    <div className="flex items-start gap-3">
-                      <div className="flex items-center justify-center w-7 h-7 rounded-full bg-primary/20 text-primary font-bold text-xs shrink-0 border border-primary/40">
-                        {step.step}
-                      </div>
-                      <div className="grow space-y-1.5">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <h4 className="text-sm font-bold text-foreground">{step.title}</h4>
-                          <div className="flex items-center gap-1 text-[11px] font-mono text-muted-foreground bg-secondary/50 px-2 py-0.5 rounded-md border border-border/40">
-                            <span>{step.fromNode}</span>
-                            <ArrowRight className="w-3 h-3 text-primary shrink-0" />
-                            <span className="text-primary font-semibold">{step.toNode}</span>
-                          </div>
-                        </div>
-                        <p className="text-xs text-muted-foreground leading-relaxed">
-                          {step.description}
-                        </p>
-                        <div className="mt-2 p-2 rounded bg-muted/40 font-mono text-[11px] text-primary/90 border border-border/30 overflow-x-auto">
-                          {step.payload}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
             </TabsContent>
 
             {/* TAB 3: TRADE-OFFS & DECISIONS */}
