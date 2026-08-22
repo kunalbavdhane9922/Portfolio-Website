@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
-import { ExternalLink, Github, Network, Layers } from "lucide-react";
+import { ExternalLink, Github, Network } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { ArchitectureModal } from "./ArchitectureModal";
 import { architecturesData, SystemArchitecture } from "../data/architectureData";
@@ -78,7 +78,7 @@ export function Projects() {
 
   return (
     <section className="py-20 px-4 bg-secondary/5">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         <div className="text-center space-y-4 mb-12">
           <h2 className="text-3xl md:text-4xl font-bold">Featured Projects & Systems</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -86,7 +86,8 @@ export function Projects() {
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {/* 3 Projects per row on large screens */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {projects.map((project, index) => (
             <Card key={index} className="overflow-hidden flex flex-col h-full transition-all hover:shadow-xl group border-border/70 hover:border-primary/40">
               {/* Image Container with Hover Quick Action */}
@@ -99,34 +100,34 @@ export function Projects() {
                 <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
                   <Badge className="gap-1.5 bg-primary text-primary-foreground font-semibold px-3 py-1.5 shadow-lg border-none text-xs">
                     <Network className="h-3.5 w-3.5" />
-                    Click to View Interactive Architecture
+                    Click to View Architecture
                   </Badge>
                 </div>
               </div>
 
-              <CardHeader>
+              <CardHeader className="pb-3">
                 <div className="flex items-start justify-between gap-2">
-                  <CardTitle className="text-xl group-hover:text-primary transition-colors">{project.title}</CardTitle>
+                  <CardTitle className="text-lg font-bold group-hover:text-primary transition-colors leading-snug">{project.title}</CardTitle>
                 </div>
               </CardHeader>
 
               <CardContent className="space-y-4 flex flex-col justify-between grow">
                 <div className="space-y-4">
-                  <p className="text-muted-foreground leading-relaxed">{project.description}</p>
-                  <div className="flex flex-wrap gap-2">
+                  <p className="text-sm text-muted-foreground leading-relaxed">{project.description}</p>
+                  <div className="flex flex-wrap gap-1.5">
                     {project.technologies.map((tech, techIndex) => {
                       const iconUrl = techIcons[tech];
                       const isDarkLogo = ["Express", "Express.js", "Flask", "GitHub", "AWS"].includes(tech);
                       return (
                         <div 
                           key={techIndex} 
-                          className="flex items-center gap-1.5 px-2.5 py-1 bg-secondary/30 border border-border/40 rounded-md text-xs font-medium"
+                          className="flex items-center gap-1 px-2 py-0.5 bg-secondary/30 border border-border/40 rounded-md text-[11px] font-medium"
                         >
                           {iconUrl && (
                             <img 
                               src={iconUrl} 
                               alt={tech} 
-                              className={`w-3.5 h-3.5 object-contain shrink-0 ${isDarkLogo ? "dark:invert" : ""}`} 
+                              className={`w-3 h-3 object-contain shrink-0 ${isDarkLogo ? "dark:invert" : ""}`} 
                             />
                           )}
                           <span>{tech}</span>
