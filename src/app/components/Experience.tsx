@@ -1,27 +1,11 @@
-import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
-import { GraduationCap, BookOpen, Calendar, MapPin, ExternalLink, FileText, Network } from "lucide-react";
-import { ArchitectureModal } from "./ArchitectureModal";
-import { architecturesData, SystemArchitecture } from "../data/architectureData";
+import { GraduationCap, BookOpen, Calendar, MapPin, ExternalLink, FileText } from "lucide-react";
 
 export function Experience() {
-  const [selectedArchitecture, setSelectedArchitecture] = useState<SystemArchitecture | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const handleOpenArchitecture = (archId: string) => {
-    const arch = architecturesData[archId];
-    if (arch) {
-      setSelectedArchitecture(arch);
-      setIsModalOpen(true);
-    }
-  };
-
   const academicItems = [
     {
-      id: "btech-vit",
-      icon: GraduationCap,
       title: "Bachelor of Technology in Computer Engineering",
       institution: "Vishwakarma Institute of Technology",
       location: "Pune, Maharashtra, India",
@@ -43,12 +27,10 @@ export function Experience() {
       description: "Authored and published research exploring real-time inclusive communication and algorithmic financial pattern analysis.",
       papers: [
         {
-          id: "research-sign-language",
           title: "Sign Language Recognition: A Real-Time Solution for Inclusive Communication",
           url: "https://www.researchgate.net/profile/Kunal-Bavdhane/publication/396803969_Sign_Language_Recognition_A_Real-Time_Solution_for_Inclusive_Communication/links/69174fc9de81430982713ffa/Sign-Language-Recognition-A-Real-Time-Solution-for-Inclusive-Communication.pdf?__cf_chl_f_tk=cnHsBb5JBf6GkuYxIMLAxYBGW3n3002mgq3KYcVMNJU-1783075132-1.0.1.1-T_Xv5YK4OyWJDN1DiyKjq2d9UXXVvFjOjwY2C.yuj7I"
         },
         {
-          id: "research-stock-charting",
           title: "Pattern-Based Analysis of Stock Movements Using Candlestick Charting Techniques",
           url: "https://www.scitepress.org/Papers/2025/141807/141807.pdf"
         }
@@ -70,7 +52,7 @@ export function Experience() {
         
         <div className="space-y-6">
           {academicItems.map((item, index) => {
-            const IconComponent = item.icon;
+            const IconComponent = item.icon || GraduationCap;
             return (
               <Card key={index} className="transition-all hover:shadow-md border-border/70">
                 <CardHeader>
@@ -107,57 +89,27 @@ export function Experience() {
                     </div>
                   )}
 
-                  {/* Show Architecture button for degree card */}
-                  {item.id && (
-                    <div className="pt-2">
-                      <Button
-                        variant="default"
-                        size="sm"
-                        className="gap-2 font-semibold bg-gradient-to-r from-primary to-primary/90 text-primary-foreground shadow-sm"
-                        onClick={() => handleOpenArchitecture(item.id)}
-                      >
-                        <Network className="h-4 w-4" />
-                        Show Systems Architecture
-                      </Button>
-                    </div>
-                  )}
-
                   {item.papers && (
                     <div className="space-y-3 pt-2">
                       {item.papers.map((paper, pIndex) => (
-                        <div 
+                        <a 
                           key={pIndex}
-                          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-lg bg-secondary/30 border border-border/50 hover:border-primary/40 transition-all shadow-sm"
+                          href={paper.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-start justify-between gap-3 p-3.5 rounded-lg bg-secondary/30 hover:bg-primary/10 border border-border/50 hover:border-primary/40 transition-all group shadow-sm"
                         >
                           <div className="flex items-start gap-2.5">
                             <FileText className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                            <span className="text-sm font-medium leading-snug">
+                            <span className="text-sm font-medium leading-snug group-hover:text-primary transition-colors">
                               {paper.title}
                             </span>
                           </div>
-                          <div className="flex items-center gap-2 shrink-0">
-                            <Button
-                              variant="secondary"
-                              size="sm"
-                              className="h-8 gap-1.5 text-xs font-semibold bg-primary/10 hover:bg-primary hover:text-primary-foreground text-primary border border-primary/30 transition-all"
-                              onClick={() => handleOpenArchitecture(paper.id)}
-                            >
-                              <Network className="h-3.5 w-3.5" />
-                              <span>Show Architecture</span>
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              className="h-8 gap-1 text-xs border-primary/30 hover:bg-primary/10 transition-colors"
-                              asChild
-                            >
-                              <a href={paper.url} target="_blank" rel="noopener noreferrer">
-                                <span>PDF</span>
-                                <ExternalLink className="h-3 w-3" />
-                              </a>
-                            </Button>
-                          </div>
-                        </div>
+                          <Badge variant="outline" className="shrink-0 gap-1 bg-background text-xs border-primary/30 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                            <span>Read PDF</span>
+                            <ExternalLink className="h-3 w-3" />
+                          </Badge>
+                        </a>
                       ))}
                     </div>
                   )}
@@ -178,12 +130,6 @@ export function Experience() {
           })}
         </div>
       </div>
-
-      <ArchitectureModal
-        architecture={selectedArchitecture}
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
     </section>
   );
 }
