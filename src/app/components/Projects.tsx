@@ -1,7 +1,11 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
-import { ExternalLink, Github } from "lucide-react";
+import { Badge } from "./ui/badge";
+import { ExternalLink, Github, Network, Layers } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { ArchitectureModal } from "./ArchitectureModal";
+import { architecturesData, SystemArchitecture } from "../data/architectureData";
 
 const techIcons: Record<string, string> = {
   "React": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
@@ -22,8 +26,20 @@ const techIcons: Record<string, string> = {
 };
 
 export function Projects() {
+  const [selectedArchitecture, setSelectedArchitecture] = useState<SystemArchitecture | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleOpenArchitecture = (archId: string) => {
+    const arch = architecturesData[archId];
+    if (arch) {
+      setSelectedArchitecture(arch);
+      setIsModalOpen(true);
+    }
+  };
+
   const projects = [
     {
+      id: "sovereign-ai",
       title: "Sovereign AI Enterprise Protocol (SAEP)",
       description: "Designing a multi-tenant AI-native enterprise platform supporting AI workforce orchestration and organizational governance. Built event-driven communication patterns using Kafka and semantic persistence layers with PostgreSQL & Qdrant vector retrieval.",
       image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&h=400&fit=crop",
@@ -32,6 +48,7 @@ export function Projects() {
       demo: "https://kyrti.netlify.app/"
     },
     {
+      id: "leetcode-tracker",
       title: "LeetCode Tracker & DSA Coaching Platform",
       description: "Full-stack platform analyzing user coding activity to generate personalized topic-wise DSA learning roadmaps. Features Redis + BullMQ asynchronous job processing and MongoDB aggregation pipelines with 60% dashboard latency reduction.",
       image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
@@ -40,6 +57,7 @@ export function Projects() {
       demo: "https://github.com/kunalbavdhane9922/LeetCode-Tracker-DSA-Coaching-Platform"
     },
     {
+      id: "url-redirection",
       title: "Scalable URL Redirection Platform",
       description: "High-performance URL shortening service using Base62 encoding to generate collision-free short links in MySQL with optimized indexing. Implemented Redis cache-aside strategy and containerized stateless FastAPI microservices with Nginx.",
       image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&h=400&fit=crop",
@@ -48,6 +66,7 @@ export function Projects() {
       demo: "https://github.com/kunalbavdhane9922/Scalable-URL-Redirection-Platform"
     },
     {
+      id: "stock-analytics",
       title: "Real-Time Stock Market Analytics Engine",
       description: "Real-time streaming ingestion and analysis system for live stock market technical pattern detection. Implemented moving averages, volume spike detection, and candlestick pattern algorithms over Kafka and FastAPI.",
       image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&h=400&fit=crop",
@@ -69,17 +88,28 @@ export function Projects() {
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {projects.map((project, index) => (
-            <Card key={index} className="overflow-hidden flex flex-col h-full transition-all hover:shadow-lg">
-              <div className="aspect-video overflow-hidden shrink-0">
+            <Card key={index} className="overflow-hidden flex flex-col h-full transition-all hover:shadow-xl group border-border/70 hover:border-primary/40">
+              {/* Image Container with Hover Quick Action */}
+              <div className="aspect-video overflow-hidden shrink-0 relative cursor-pointer" onClick={() => handleOpenArchitecture(project.id)}>
                 <ImageWithFallback
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover transition-transform hover:scale-105 duration-500"
+                  className="w-full h-full object-cover transition-transform group-hover:scale-105 duration-500"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                  <Badge className="gap-1.5 bg-primary text-primary-foreground font-semibold px-3 py-1.5 shadow-lg border-none text-xs">
+                    <Network className="h-3.5 w-3.5" />
+                    Click to View Interactive Architecture
+                  </Badge>
+                </div>
               </div>
+
               <CardHeader>
-                <CardTitle className="text-xl">{project.title}</CardTitle>
+                <div className="flex items-start justify-between gap-2">
+                  <CardTitle className="text-xl group-hover:text-primary transition-colors">{project.title}</CardTitle>
+                </div>
               </CardHeader>
+
               <CardContent className="space-y-4 flex flex-col justify-between grow">
                 <div className="space-y-4">
                   <p className="text-muted-foreground leading-relaxed">{project.description}</p>
@@ -105,25 +135,47 @@ export function Projects() {
                     })}
                   </div>
                 </div>
-                <div className="flex gap-3 pt-4 border-t mt-auto">
-                  <Button variant="outline" size="sm" className="gap-2 flex-1 border-primary/30 hover:bg-primary/10 transition-colors" asChild>
-                    <a href={project.github} target="_blank" rel="noopener noreferrer">
-                      <Github className="h-4 w-4" />
-                      View Code
-                    </a>
+
+                <div className="space-y-2.5 pt-4 border-t mt-auto">
+                  {/* Primary Action: Show Architecture Button */}
+                  <Button 
+                    variant="default"
+                    size="sm"
+                    className="w-full gap-2 font-semibold bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary text-primary-foreground shadow-md transition-all hover:scale-[1.01]"
+                    onClick={() => handleOpenArchitecture(project.id)}
+                  >
+                    <Network className="h-4 w-4" />
+                    Show Architecture
                   </Button>
-                  <Button size="sm" className="gap-2 flex-1 shadow-sm" asChild>
-                    <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                      <ExternalLink className="h-4 w-4" />
-                      View Demo
-                    </a>
-                  </Button>
+
+                  {/* Secondary Actions: Github and Demo */}
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="sm" className="gap-1.5 flex-1 text-xs border-primary/30 hover:bg-primary/10 transition-colors" asChild>
+                      <a href={project.github} target="_blank" rel="noopener noreferrer">
+                        <Github className="h-3.5 w-3.5" />
+                        View Code
+                      </a>
+                    </Button>
+                    <Button variant="outline" size="sm" className="gap-1.5 flex-1 text-xs border-primary/30 hover:bg-primary/10 transition-colors" asChild>
+                      <a href={project.demo} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink className="h-3.5 w-3.5" />
+                        View Demo
+                      </a>
+                    </Button>
+                  </div>
                 </div>
               </CardContent>
             </Card>
           ))}
         </div>
       </div>
+
+      {/* Render Architecture Modal */}
+      <ArchitectureModal
+        architecture={selectedArchitecture}
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      />
     </section>
   );
 }
