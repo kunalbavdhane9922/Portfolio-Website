@@ -45,6 +45,120 @@ export interface SystemArchitecture {
 }
 
 export const architecturesData: Record<string, SystemArchitecture> = {
+  "adaptive-ai-mentor": {
+    id: "adaptive-ai-mentor",
+    title: "Adaptive AI Mentoring Chrome Extension (Kyrti AI)",
+    subtitle: "Manifest V3 & Offline-First Local Intelligence Architecture",
+    badge: "Privacy-Preserving & Learning-First",
+    description: "Modular monorepo architecture separating LeetCode SPA route adapters, service worker event brokers, local IndexedDB timeline storage, and privacy-preserving learner state policy engines.",
+    svgPath: "/kyrti_architecutre.svg",
+    metrics: [
+      { label: "Offline-First", value: "Local Storage", description: "Powered by Manifest V3 service workers & IndexedDB local timeline" },
+      { label: "100%", value: "Privacy Guarded", description: "Zero source code or sensitive payload text transmitted or persisted" },
+      { label: "Sub-10ms", value: "Hint Latency", description: "Deterministic non-escalating heuristic hint evaluation" }
+    ],
+    nodes: [
+      {
+        id: "adapter",
+        name: "LeetCode SPA Adapter",
+        type: "client",
+        iconName: "Globe",
+        protocol: "DOM Mutation / History API",
+        tech: "TypeScript, RouteMonitor",
+        description: "Instruments SPA history navigation (pushState/popstate) and extracts problem identity slugs without touching raw source code.",
+        keyFeatures: ["DOM Selector isolation", "Session route reset", "Privacy telemetry filter"]
+      },
+      {
+        id: "broker",
+        name: "Extension Event Broker",
+        type: "broker",
+        iconName: "Zap",
+        protocol: "MV3 Service Worker Messages",
+        tech: "Chrome Manifest V3 Worker",
+        description: "Deduplicates in-flight event observations, validates timestamps, and coordinates background lifecycle restarts.",
+        keyFeatures: ["Session-scoped tokens", "Event deduplication", "Background lifecycle sync"]
+      },
+      {
+        id: "idb-store",
+        name: "IndexedDB Local Timeline Store",
+        type: "database",
+        iconName: "Database",
+        protocol: "IndexedDB Local Store",
+        tech: "IndexedDB, FIFO Retention",
+        description: "Persists local sessions, events, decisions, and outbox with automated FIFO retention limits.",
+        keyFeatures: ["Isolated object stores", "Automated FIFO trimming", "Offline local durability"]
+      },
+      {
+        id: "core-engine",
+        name: "Learner State & Policy Engine",
+        type: "service",
+        iconName: "Cpu",
+        protocol: "Local Heuristic Evaluation",
+        tech: "TypeScript, Monorepo Core",
+        description: "Derives learner struggle state from typing cadences and elapsed time to trigger progressive, minimal hints.",
+        keyFeatures: ["Learner state derivation", "Non-escalating hint ceiling", "Determinism guarantees"]
+      },
+      {
+        id: "shadow-dom",
+        name: "Shadow-DOM Mentor UI",
+        type: "client",
+        iconName: "Layout",
+        protocol: "Shadow DOM Injection",
+        tech: "React 18, Shadow DOM",
+        description: "Mounts an isolated, style-encapsulated mentoring widget directly on LeetCode problem pages.",
+        keyFeatures: ["Style isolation", "Non-intrusive bottom panel", "Interactive progressive hints"]
+      }
+    ],
+    flowSteps: [
+      {
+        step: 1,
+        title: "LeetCode SPA Event Observation",
+        description: "LeetCodeAdapter observes editor typing frequency and attempt duration.",
+        fromNode: "LeetCode SPA Adapter",
+        toNode: "Extension Event Broker",
+        payload: "Event: { type: 'TYPING_PAUSE', elapsedMs: 45000 }"
+      },
+      {
+        step: 2,
+        title: "Worker Message Coordination",
+        description: "Event broker validates session token and passes payload to background service worker.",
+        fromNode: "Extension Event Broker",
+        toNode: "IndexedDB Local Timeline Store",
+        payload: "IndexedDB: Put event into session timeline"
+      },
+      {
+        step: 3,
+        title: "Learner State & Policy Derivation",
+        description: "Policy engine evaluates struggle state metrics against non-escalating ceiling rules.",
+        fromNode: "IndexedDB Local Timeline Store",
+        toNode: "Learner State & Policy Engine",
+        payload: "State: { struggleIndex: 0.82, hintLevel: 'NUDGE_CONCEPT' }"
+      },
+      {
+        step: 4,
+        title: "Shadow-DOM Progressive Hint Render",
+        description: "Displays minimal heuristic hint in isolated Shadow-DOM panel.",
+        fromNode: "Learner State & Policy Engine",
+        toNode: "Shadow-DOM Mentor UI",
+        payload: "Render: 'Consider checking two-pointer loop termination condition.'"
+      }
+    ],
+    decisions: [
+      {
+        title: "Offline-First Heuristics over Cloud LLM Solvers",
+        rationale: "Cloud LLMs generate complete solutions that encourage copying, whereas local heuristics provide progressive nudges while preserving 100% privacy.",
+        tradeOff: "Requires custom local rule engine development.",
+        outcome: "Zero cloud API costs, sub-10ms response latency, and genuine learning growth."
+      },
+      {
+        title: "Shadow-DOM Injection over Standard Page CSS",
+        rationale: "LeetCode frequently updates global CSS stylesheets; Shadow-DOM guarantees complete style encapsulation and zero style leakage.",
+        tradeOff: "Slightly complex event listener propagation.",
+        outcome: "100% reliable UI overlay immune to LeetCode style updates."
+      }
+    ]
+  },
+
   "sovereign-ai": {
     id: "sovereign-ai",
     title: "Sovereign AI Enterprise Protocol (SAEP)",
@@ -506,235 +620,6 @@ export const architecturesData: Record<string, SystemArchitecture> = {
         rationale: "HTTP polling wastes bandwidth and introduces latency; WebSockets provide immediate tick push.",
         tradeOff: "Requires active WebSocket connection state management.",
         outcome: "Real-time experience suitable for algorithmic trading triggers."
-      }
-    ]
-  },
-
-  "btech-vit": {
-    id: "btech-vit",
-    title: "Computer Engineering Academic & Core Systems Stack",
-    subtitle: "Vishwakarma Institute of Technology (VIT Pune) Curriculum Architecture",
-    badge: "CGPA 9.41/10.0 • Foundation",
-    description: "Deep academic specialization in Data Structures & Algorithms, Operating Systems, Database Management Systems, and Object-Oriented Software Architecture.",
-    metrics: [
-      { label: "9.41 / 10", value: "Academic CGPA", description: "Consistent academic excellence in core computer engineering subjects" },
-      { label: "Core CS", value: "System Fundamentals", description: "In-depth mastery of OS memory management, compilers, and DBMS internal engines" }
-    ],
-    nodes: [
-      {
-        id: "dsa",
-        name: "Algorithms & Data Structures",
-        type: "service",
-        iconName: "Code",
-        protocol: "Algorithm Theory",
-        tech: "C++, STL, Advanced Graphs",
-        description: "Graph algorithms, dynamic programming, tree traversals, and asymptotic time/space complexity optimization.",
-        keyFeatures: ["Graph theory (Dijkstra, Tarjan)", "Dynamic programming optimization", "Custom memory allocators"]
-      },
-      {
-        id: "os",
-        name: "Operating Systems & Concurrency",
-        type: "service",
-        iconName: "Cpu",
-        protocol: "Kernel POSIX APIs",
-        tech: "C, Linux Syscalls, POSIX Threads",
-        description: "Process synchronization, thread safety, semaphores, memory paging, and virtual memory management.",
-        keyFeatures: ["Multithreaded mutex locking", "Page replacement algorithms", "File system inode indexing"]
-      },
-      {
-        id: "dbms",
-        name: "Database Systems Architecture",
-        type: "database",
-        iconName: "Database",
-        protocol: "Relational Engine",
-        tech: "SQL, B-Trees, WAL Logs",
-        description: "Relational algebra, B+ Tree indexing internal design, Write-Ahead Logging (WAL), and ACID transaction isolation.",
-        keyFeatures: ["B+ Tree index mechanics", "Concurrency control (2PL, MVCC)", "Query execution planner"]
-      }
-    ],
-    flowSteps: [
-      {
-        step: 1,
-        title: "Problem Abstraction & Algorithmic Design",
-        description: "Formulate computational model and select optimal data structure.",
-        fromNode: "Algorithms & Data Structures",
-        toNode: "Operating Systems & Concurrency",
-        payload: "Time Complexity O(N log N), Space O(N)"
-      },
-      {
-        step: 2,
-        title: "System Resource Allocation & Execution",
-        description: "Process thread creation, memory management, and file descriptor handling.",
-        fromNode: "Operating Systems & Concurrency",
-        toNode: "Database Systems Architecture",
-        payload: "Kernel Syscall execution & page allocation"
-      }
-    ],
-    decisions: [
-      {
-        title: "Rigorous First-Principles Foundation",
-        rationale: "Building software upon strong operating system and database internals theory produces far superior production architecture code.",
-        tradeOff: "Requires dedicated study into low-level computer architecture.",
-        outcome: "Ability to debug complex distributed system bugs at the kernel/network level."
-      }
-    ]
-  },
-
-  "research-sign-language": {
-    id: "research-sign-language",
-    title: "Sign Language Recognition AI Architecture",
-    subtitle: "Published Academic Research • Real-Time Computer Vision Pipeline",
-    badge: "Computer Vision & Deep Learning Pipeline",
-    description: "Published research paper introducing a real-time computer vision pipeline for sign language hand landmark extraction, spatial classification, and instantaneous translation.",
-    metrics: [
-      { label: "30+ FPS", value: "Inference Speed", description: "Real-time webcam video stream processing and landmark tracking" },
-      { label: "21 Points", value: "Hand Landmarks", description: "3D coordinates tracked per hand using MediaPipe vision model" },
-      { label: "Research", value: "Published Paper", description: "Peer-reviewed academic research publication" }
-    ],
-    nodes: [
-      {
-        id: "cam-feed",
-        name: "Camera Video Feed Ingestion",
-        type: "client",
-        iconName: "Camera",
-        protocol: "OpenCV Stream",
-        tech: "OpenCV, Python",
-        description: "Captures high-frame-rate video input frames from standard webcams or mobile camera streams.",
-        keyFeatures: ["Frame resizing & color space conversion", "Real-time buffer streaming"]
-      },
-      {
-        id: "mediapipe",
-        name: "MediaPipe Hand Landmark Extractor",
-        type: "ai",
-        iconName: "Fingerprint",
-        protocol: "Inference Engine",
-        tech: "Google MediaPipe Vision",
-        description: "Detects hands in video frames and extracts 21 3D hand joint landmark coordinates (X, Y, Z).",
-        keyFeatures: ["21 3D coordinate landmark extraction", "Lighting & angle invariant detection"]
-      },
-      {
-        id: "classifier",
-        name: "DL / ML Sign Classification Model",
-        type: "ml",
-        iconName: "BrainCircuit",
-        protocol: "TensorFlow / PyTorch",
-        tech: "LSTM / Random Forest Model",
-        description: "Classifies sequences of normalized 3D hand coordinates into gestures and sign language words.",
-        keyFeatures: ["Normalized feature vectors", "Temporal sequence tracking with LSTM"]
-      },
-      {
-        id: "speech-synth",
-        name: "Text-to-Speech & UI Output",
-        type: "service",
-        iconName: "Volume2",
-        protocol: "Audio Synthesizer",
-        tech: "pyttsx3 / Web Speech API",
-        description: "Renders translated sign text onto screen overlay and synthesizes clear spoken audio output.",
-        keyFeatures: ["Sub-100ms translation latency", "Multi-language voice output"]
-      }
-    ],
-    flowSteps: [
-      {
-        step: 1,
-        title: "Video Frame Capture",
-        description: "Camera feed captures live video frame and passes to OpenCV preprocessor.",
-        fromNode: "Camera Video Feed Ingestion",
-        toNode: "MediaPipe Hand Landmark Extractor",
-        payload: "Raw RGB Frame (640x480 @ 30fps)"
-      },
-      {
-        step: 2,
-        title: "Hand Coordinate Extraction",
-        description: "MediaPipe locates hand joints and outputs 21 normalized (x, y, z) keypoints.",
-        fromNode: "MediaPipe Hand Landmark Extractor",
-        toNode: "DL / ML Sign Classification Model",
-        payload: "Vector: [x0, y0, z0, ..., x20, y20, z20]"
-      },
-      {
-        step: 3,
-        title: "Gesture Classification",
-        description: "Trained neural model predicts target sign letter/word with confidence score.",
-        fromNode: "DL / ML Sign Classification Model",
-        toNode: "Text-to-Speech & UI Output",
-        payload: "Result: 'HELLO' (Confidence: 98.4%)"
-      }
-    ],
-    decisions: [
-      {
-        title: "Landmark Extraction (MediaPipe) over Raw Pixel CNNs",
-        rationale: "Processing 21 3D coordinates requires 100x less compute than feeding raw RGB image matrices into heavy 3D CNNs, enabling smooth execution on low-power devices.",
-        tradeOff: "Model accuracy depends heavily on MediaPipe landmark tracking precision.",
-        outcome: "Achieved 30+ FPS real-time performance on standard consumer laptops."
-      }
-    ]
-  },
-
-  "research-stock-charting": {
-    id: "research-stock-charting",
-    title: "Pattern-Based Candlestick Analysis Architecture",
-    subtitle: "Published Academic Research • SciTePress Paper",
-    badge: "Algorithmic Pattern Detection",
-    description: "Published research paper establishing algorithmic pattern recognition models over historical and real-time stock candlestick charting data.",
-    metrics: [
-      { label: "92%+", value: "Pattern Precision", description: "Accurate detection of Doji, Hammer, and Engulfing candlestick formations" },
-      { label: "SciTePress", value: "Published Paper", description: "Peer-reviewed international research paper publication" }
-    ],
-    nodes: [
-      {
-        id: "historical-data",
-        name: "Financial Dataset Ingestion",
-        type: "database",
-        iconName: "Database",
-        protocol: "CSV / Financial API",
-        tech: "Pandas, Yahoo Finance API",
-        description: "Ingests raw time-series OHLC (Open, High, Low, Close) stock market price data.",
-        keyFeatures: ["Data cleaning & normalization", "Multi-timeframe aggregation"]
-      },
-      {
-        id: "pattern-algo",
-        name: "Candlestick Pattern Parser",
-        type: "service",
-        iconName: "LineChart",
-        protocol: "Algorithmic Engine",
-        tech: "Python, TA-Lib",
-        description: "Applies mathematical geometric equations to identify technical patterns (Hammer, Shooting Star, Engulfing).",
-        keyFeatures: ["Geometric body/shadow ratio calculation", "Trend confirmation filters"]
-      },
-      {
-        id: "validation-engine",
-        name: "Statistical Validation Engine",
-        type: "ml",
-        iconName: "CheckCircle2",
-        protocol: "Backtesting Framework",
-        tech: "Backtrader, SciPy",
-        description: "Backtests detected patterns against historical price trends to calculate prediction probability scores.",
-        keyFeatures: ["Risk/reward ratio evaluation", "Monte Carlo backtesting"]
-      }
-    ],
-    flowSteps: [
-      {
-        step: 1,
-        title: "OHLC Tick Resampling",
-        description: "Aggregates tick data into 5-minute candlestick candles.",
-        fromNode: "Financial Dataset Ingestion",
-        toNode: "Candlestick Pattern Parser",
-        payload: "Candle: { Open: 150, High: 155, Low: 149, Close: 154.5 }"
-      },
-      {
-        step: 2,
-        title: "Pattern Identification",
-        description: "Calculates body height ratio vs upper/lower wicks to categorize candlestick pattern.",
-        fromNode: "Candlestick Pattern Parser",
-        toNode: "Statistical Validation Engine",
-        payload: "Detected: 'Bullish Hammer' (Upper Wick: 10%, Lower Wick: 70%, Body: 20%)"
-      }
-    ],
-    decisions: [
-      {
-        title: "Mathematical Rule Rulesets vs Black-Box Neural Networks",
-        rationale: "Rule-based technical pattern algorithms offer 100% explainability and zero training bias for financial analysis.",
-        tradeOff: "Requires rigorous mathematical parameter tuning.",
-        outcome: "High precision pattern detection with clear mathematical validation."
       }
     ]
   }

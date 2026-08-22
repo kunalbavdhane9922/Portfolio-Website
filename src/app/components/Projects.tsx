@@ -9,6 +9,9 @@ import { architecturesData, SystemArchitecture } from "../data/architectureData"
 
 const techIcons: Record<string, string> = {
   "React": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",
+  "TypeScript": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg",
+  "Chrome Extension": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/chrome/chrome-original.svg",
+  "IndexedDB": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
   "PostgreSQL": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
   "Kafka": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apachekafka/apachekafka-original.svg",
   "Node.js": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
@@ -38,6 +41,15 @@ export function Projects() {
   };
 
   const projects = [
+    {
+      id: "adaptive-ai-mentor",
+      title: "Adaptive AI Mentoring Chrome Extension (Kyrti AI)",
+      description: "Offline-first, learning-centric Chrome Extension (Manifest V3) for competitive programming platforms like LeetCode. Observes editor telemetry, models learner struggle state, and delivers progressive, non-escalating hints without revealing complete solutions.",
+      image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&h=400&fit=crop",
+      technologies: ["TypeScript", "React", "Chrome Extension", "IndexedDB", "Node.js"],
+      github: "https://github.com/kunalbavdhane9922/Adaptive-AI-Mentoring-Extension-for-Competitive-Programming-",
+      demo: "https://github.com/kunalbavdhane9922/Adaptive-AI-Mentoring-Extension-for-Competitive-Programming-"
+    },
     {
       id: "sovereign-ai",
       title: "Sovereign AI Enterprise Protocol (SAEP)",
@@ -86,7 +98,7 @@ export function Projects() {
           </p>
         </div>
         
-        {/* 3 Projects per row on large screens */}
+        {/* 3 Projects per row grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {projects.map((project, index) => (
             <Card key={index} className="overflow-hidden flex flex-col h-full transition-all hover:shadow-xl group border-border/70 hover:border-primary/40">
@@ -160,7 +172,7 @@ export function Projects() {
                     <Button variant="outline" size="sm" className="gap-1.5 flex-1 text-xs border-primary/30 hover:bg-primary/10 transition-colors" asChild>
                       <a href={project.demo} target="_blank" rel="noopener noreferrer">
                         <ExternalLink className="h-3.5 w-3.5" />
-                        View Demo
+                        View Code
                       </a>
                     </Button>
                   </div>
