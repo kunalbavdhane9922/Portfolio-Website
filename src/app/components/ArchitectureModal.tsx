@@ -35,8 +35,8 @@ export function ArchitectureModal({ architecture, isOpen, onClose }: Architectur
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-[94vw] w-[1250px] h-[85vh] p-0 gap-0 bg-[#090d16] text-slate-100 border border-primary/20 shadow-2xl overflow-hidden flex flex-col rounded-2xl">
-        {/* Sleek Header */}
+      <DialogContent className="w-[95vw] max-w-[1400px] h-[88vh] p-0 gap-0 bg-[#090d16] text-slate-100 border border-primary/30 shadow-2xl overflow-hidden flex flex-col rounded-2xl">
+        {/* Header Bar */}
         <div className="px-6 py-4 bg-background/90 backdrop-blur-md border-b border-border/50 flex flex-wrap items-center justify-between gap-4 shrink-0 z-10">
           <div className="flex items-center gap-3">
             <Badge variant="outline" className="gap-1.5 px-3 py-1 bg-primary/10 text-primary border-primary/30 text-xs font-semibold uppercase tracking-wider">
@@ -50,9 +50,9 @@ export function ArchitectureModal({ architecture, isOpen, onClose }: Architectur
             </DialogHeader>
           </div>
 
-          {/* Quick Floating Viewport Controls */}
+          {/* Quick Viewport Controls */}
           {hasSvg && (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 mr-6">
               <div className="flex items-center gap-1 bg-secondary/40 p-1 rounded-lg border border-border/40">
                 <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-foreground" onClick={handleZoomOut} title="Zoom Out">
                   <ZoomOut className="w-4 h-4" />
@@ -88,7 +88,7 @@ export function ArchitectureModal({ architecture, isOpen, onClose }: Architectur
           )}
         </div>
 
-        {/* Main Landscape Diagram Canvas */}
+        {/* Widescreen Landscape Diagram Canvas */}
         <div className="grow relative overflow-hidden bg-[#070a12] flex items-center justify-center">
           {hasSvg ? (
             <div className={`w-full h-full p-4 md:p-6 flex items-center justify-center overflow-auto custom-scrollbar ${
