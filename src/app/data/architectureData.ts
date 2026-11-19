@@ -622,5 +622,344 @@ export const architecturesData: Record<string, SystemArchitecture> = {
         outcome: "Real-time experience suitable for algorithmic trading triggers."
       }
     ]
+  },
+
+  "jobsignal": {
+    id: "jobsignal",
+    title: "JobSignal — Evidence-Gated Job Ranking Engine",
+    subtitle: "Hybrid Lexical + Dense Retrieval with Qualification-Aware Ranking",
+    badge: "Evidence-Gated Ranking",
+    description: "Two-stage job discovery pipeline that combines BM25 lexical retrieval with Sentence Transformer embeddings in FAISS, then applies a qualification-aware ranking layer separating candidate preferences from evidence-backed eligibility.",
+    metrics: [
+      { label: "Hybrid", value: "BM25 + Dense", description: "Lexical and semantic retrieval fused in a single candidate pool" },
+      { label: "3-Way", value: "Disposition", description: "Recommend, Needs Verification, or Reject for every ranked job" },
+      { label: "NDCG@10", value: "Evaluated", description: "Ranking quality measured alongside Recall@10 and constraint violations" }
+    ],
+    nodes: [
+      {
+        id: "console",
+        name: "Streamlit Candidate Console",
+        type: "client",
+        iconName: "Layout",
+        protocol: "HTTPS / SSE",
+        tech: "Streamlit",
+        description: "Collects candidate preferences and evidence, then presents ranked jobs with their evidence disposition.",
+        keyFeatures: ["Preference capture", "Evidence upload", "Disposition badges"]
+      },
+      {
+        id: "ranking-api",
+        name: "FastAPI Ranking API",
+        type: "gateway",
+        iconName: "ShieldCheck",
+        protocol: "HTTP REST",
+        tech: "FastAPI, Python",
+        description: "Orchestrates hybrid retrieval and qualification-aware ranking requests.",
+        keyFeatures: ["Request validation", "Pipeline orchestration", "Evaluation endpoints"]
+      },
+      {
+        id: "bm25-index",
+        name: "BM25 Lexical Index",
+        type: "database",
+        iconName: "Database",
+        protocol: "In-Process Index",
+        tech: "BM25",
+        description: "Ranks job documents by exact term overlap for high-precision keyword and requirement matching.",
+        keyFeatures: ["Term-frequency scoring", "Fast lexical recall", "Requirement keyword coverage"]
+      },
+      {
+        id: "faiss-index",
+        name: "FAISS Dense Vector Index",
+        type: "database",
+        iconName: "Database",
+        protocol: "Vector Similarity Search",
+        tech: "Sentence Transformers, FAISS",
+        description: "Retrieves semantically similar jobs using embedded job and candidate representations.",
+        keyFeatures: ["Dense semantic recall", "Approximate nearest neighbor search", "Embedding similarity ranking"]
+      },
+      {
+        id: "evidence-engine",
+        name: "Qualification & Evidence Engine",
+        type: "ai",
+        iconName: "BrainCircuit",
+        protocol: "RAG / LLM Reasoning",
+        tech: "LLMs, RAG",
+        description: "Checks mandatory requirements against candidate evidence and assigns a three-way evidence disposition.",
+        keyFeatures: ["Mandatory requirement checks", "Missing evidence detection", "Constraint violation tracking"]
+      }
+    ],
+    flowSteps: [
+      {
+        step: 1,
+        title: "Candidate Request Ingestion",
+        description: "Candidate preferences and evidence documents are submitted through the Streamlit console.",
+        fromNode: "Streamlit Candidate Console",
+        toNode: "FastAPI Ranking API",
+        payload: "{ preferences, evidenceDocuments }"
+      },
+      {
+        step: 2,
+        title: "Hybrid Candidate Retrieval",
+        description: "The API queries both lexical and dense indexes to build a fused job candidate pool.",
+        fromNode: "FastAPI Ranking API",
+        toNode: "BM25 Lexical Index",
+        payload: "Query terms + Sentence Transformer embedding"
+      },
+      {
+        step: 3,
+        title: "Evidence-Gated Scoring",
+        description: "The ranking layer evaluates mandatory requirements against evidence instead of similarity alone.",
+        fromNode: "FAISS Dense Vector Index",
+        toNode: "Qualification & Evidence Engine",
+        payload: "Top-K jobs + candidate evidence chunks"
+      },
+      {
+        step: 4,
+        title: "Dispositioned Ranking Response",
+        description: "Results are returned with Recommend, Needs Verification, or Reject dispositions and evaluation scores.",
+        fromNode: "Qualification & Evidence Engine",
+        toNode: "Streamlit Candidate Console",
+        payload: "NDCG@10, Recall@10, hard-constraint violation rate"
+      }
+    ],
+    decisions: [
+      {
+        title: "Hybrid BM25 + Dense Retrieval over a Single Retrieval Mode",
+        rationale: "Lexical search catches exact requirement keywords while dense vectors recover semantic matches that keyword search misses.",
+        tradeOff: "Two indexes must be maintained and result fusion tuned.",
+        outcome: "Higher recall without sacrificing requirement-level precision."
+      },
+      {
+        title: "Evidence-Gated Ranking over Similarity-Only Ranking",
+        rationale: "High semantic similarity can hide unmet mandatory requirements and unverifiable candidate claims.",
+        tradeOff: "Requires evidence extraction and explicit disposition states.",
+        outcome: "Unsafe matches cannot bypass mandatory requirements."
+      }
+    ]
+  },
+
+  "warrant": {
+    id: "warrant",
+    title: "Warrant — Cause-Aware Agent Memory Diagnosis & Repair",
+    subtitle: "Evidence-Based Conflict Resolution for Agent Memory",
+    badge: "Cause-Aware Memory",
+    description: "Memory diagnosis pipeline that classifies contradictions as genuine state changes, context-dependent observations, or unreliable information, then repairs only what is invalid while preserving valid history.",
+    metrics: [
+      { label: "3 Classes", value: "Conflict Causes", description: "State change, context-dependent observation, and unreliable information" },
+      { label: "Evidence", value: "Based Resolution", description: "Source reliability, temporal validity, and contextual consistency" },
+      { label: "Minimal", value: "Repair", description: "Preserves valid historical memory instead of naive overwriting" }
+    ],
+    nodes: [
+      {
+        id: "agent-client",
+        name: "Agent Workflow Runtime",
+        type: "client",
+        iconName: "Workflow",
+        protocol: "HTTP / Async Calls",
+        tech: "Agentic Workflows",
+        description: "Invokes memory reads and writes during multi-step agent execution.",
+        keyFeatures: ["Memory read/write hooks", "Multi-step execution context", "Conflict event emission"]
+      },
+      {
+        id: "memory-api",
+        name: "FastAPI Memory Service",
+        type: "gateway",
+        iconName: "Server",
+        protocol: "HTTP REST",
+        tech: "FastAPI, Python",
+        description: "Exposes memory ingestion, diagnosis, and repair operations to agent workflows.",
+        keyFeatures: ["Write validation", "Diagnosis dispatch", "Repair audit trail"]
+      },
+      {
+        id: "diagnosis-engine",
+        name: "Cause-Aware Diagnosis Engine",
+        type: "ai",
+        iconName: "BrainCircuit",
+        protocol: "LLM / RAG Reasoning",
+        tech: "LLMs, RAG",
+        description: "Compares conflicting memories and classifies the underlying cause before deciding to retain, update, or flag.",
+        keyFeatures: ["Contradiction classification", "Source reliability scoring", "Temporal validity checks"]
+      },
+      {
+        id: "memory-store",
+        name: "PostgreSQL Memory Store",
+        type: "database",
+        iconName: "Database",
+        protocol: "SQL Pool",
+        tech: "PostgreSQL",
+        description: "Stores memories with provenance, timestamps, and validity status for evidence-based resolution.",
+        keyFeatures: ["Provenance tracking", "Temporal versioning", "Verification flags"]
+      },
+      {
+        id: "repair-worker",
+        name: "Minimal Repair Worker",
+        type: "service",
+        iconName: "Wrench",
+        protocol: "Async Task Execution",
+        tech: "Python",
+        description: "Applies the smallest safe repair, preserving valid historical information and flagging uncertain records.",
+        keyFeatures: ["Minimal modifications", "Historical preservation", "Verification queueing"]
+      }
+    ],
+    flowSteps: [
+      {
+        step: 1,
+        title: "Memory Write Observation",
+        description: "An agent writes a new observation that may conflict with stored memory.",
+        fromNode: "Agent Workflow Runtime",
+        toNode: "FastAPI Memory Service",
+        payload: "{ memoryId, observation, source, timestamp }"
+      },
+      {
+        step: 2,
+        title: "Conflict Diagnosis",
+        description: "The diagnosis engine compares the observation against existing memory and classifies the conflict cause.",
+        fromNode: "FastAPI Memory Service",
+        toNode: "Cause-Aware Diagnosis Engine",
+        payload: "Existing memory + new observation + provenance"
+      },
+      {
+        step: 3,
+        title: "Evidence-Based Decision",
+        description: "Source reliability, temporal validity, and contextual consistency determine retain, update, or flag.",
+        fromNode: "Cause-Aware Diagnosis Engine",
+        toNode: "PostgreSQL Memory Store",
+        payload: "Decision: RETAIN | UPDATE | NEEDS_VERIFICATION"
+      },
+      {
+        step: 4,
+        title: "Minimal Memory Repair",
+        description: "Only invalid records are repaired; valid historical information remains intact and uncertain records are queued.",
+        fromNode: "PostgreSQL Memory Store",
+        toNode: "Minimal Repair Worker",
+        payload: "Repair plan with verification queue entries"
+      }
+    ],
+    decisions: [
+      {
+        title: "Cause-Aware Diagnosis over Naive Overwrite",
+        rationale: "Not every contradiction is a stale fact; some are context-dependent observations or unreliable sources.",
+        tradeOff: "Adds diagnosis latency and provenance requirements to every write.",
+        outcome: "Higher conflict-resolution accuracy and fewer unnecessary modifications."
+      },
+      {
+        title: "Minimal Repair over Full Memory Rewrite",
+        rationale: "Rewriting whole memory records destroys valid history and loses auditability.",
+        tradeOff: "Repair logic must reason about record-level dependencies.",
+        outcome: "Valid historical information is preserved across conflicts."
+      }
+    ]
+  },
+
+  "applysafe": {
+    id: "applysafe",
+    title: "ApplySafe — Consent-Bound Application Execution System",
+    subtitle: "Version-Bound Consent and Idempotent Application Execution",
+    badge: "Consent-Bound Execution",
+    description: "Application execution platform that binds user authorization to the exact approved content and disclosures, blocks approval drift at dispatch time, and reconciles uncertain submission outcomes safely.",
+    metrics: [
+      { label: "Version-Bound", value: "Consent", description: "Authorization tied to exact application content and disclosures" },
+      { label: "Dispatch-Time", value: "Validation", description: "Approval drift detected before any submission executes" },
+      { label: "Idempotent", value: "Execution", description: "Unsafe retries and duplicate applications prevented" }
+    ],
+    nodes: [
+      {
+        id: "application-ui",
+        name: "Application Review UI",
+        type: "client",
+        iconName: "Layout",
+        protocol: "HTTPS",
+        tech: "React",
+        description: "Lets users review the exact application payload and disclosures before granting consent.",
+        keyFeatures: ["Content diff preview", "Disclosure review", "Explicit approval capture"]
+      },
+      {
+        id: "execution-api",
+        name: "FastAPI Execution Service",
+        type: "gateway",
+        iconName: "ShieldCheck",
+        protocol: "HTTP REST",
+        tech: "FastAPI, Python",
+        description: "Validates authorization at dispatch time and coordinates submission execution.",
+        keyFeatures: ["Approval validation", "Dispatch gating", "Execution state tracking"]
+      },
+      {
+        id: "consent-ledger",
+        name: "Versioned Consent Ledger",
+        type: "database",
+        iconName: "Database",
+        protocol: "SQL Pool",
+        tech: "PostgreSQL, SQLAlchemy",
+        description: "Stores content hashes, approved disclosures, and consent versions for every application.",
+        keyFeatures: ["Content hash binding", "Consent version history", "Disclosure audit trail"]
+      },
+      {
+        id: "drift-validator",
+        name: "Approval Drift Validator",
+        type: "service",
+        iconName: "GitCompare",
+        protocol: "In-Process Validation",
+        tech: "Python",
+        description: "Compares the outgoing payload with the approved version and blocks execution on any drift.",
+        keyFeatures: ["Payload hash comparison", "Disclosure change detection", "Execution blocking"]
+      },
+      {
+        id: "reconciler",
+        name: "Execution Reconciler",
+        type: "service",
+        iconName: "RefreshCw",
+        protocol: "Async Reconciliation",
+        tech: "Python, Docker",
+        description: "Verifies uncertain submission outcomes and applies idempotent retry rules to avoid duplicate applications.",
+        keyFeatures: ["State verification", "Idempotent retries", "Duplicate prevention"]
+      }
+    ],
+    flowSteps: [
+      {
+        step: 1,
+        title: "Consent Capture",
+        description: "The user approves a specific application version and personal-data disclosure set.",
+        fromNode: "Application Review UI",
+        toNode: "FastAPI Execution Service",
+        payload: "{ applicationHash, disclosures, consentVersion }"
+      },
+      {
+        step: 2,
+        title: "Consent Persistence",
+        description: "The approved version and disclosures are recorded in the consent ledger.",
+        fromNode: "FastAPI Execution Service",
+        toNode: "Versioned Consent Ledger",
+        payload: "INSERT consent version with content hash"
+      },
+      {
+        step: 3,
+        title: "Dispatch-Time Drift Check",
+        description: "Before submission, the outgoing payload is compared against the approved hash and disclosures.",
+        fromNode: "FastAPI Execution Service",
+        toNode: "Approval Drift Validator",
+        payload: "Compare outgoing payload vs approved version"
+      },
+      {
+        step: 4,
+        title: "Safe Submission & Reconciliation",
+        description: "Valid submissions execute idempotently; uncertain outcomes are verified before any retry.",
+        fromNode: "FastAPI Execution Service",
+        toNode: "Execution Reconciler",
+        payload: "Submission result + reconciliation state"
+      }
+    ],
+    decisions: [
+      {
+        title: "Version-Bound Consent over One-Time Approval",
+        rationale: "Users approve specific content and disclosures; later edits can silently exceed what was authorized.",
+        tradeOff: "Every content change requires re-approval and a new consent version.",
+        outcome: "No application is submitted outside the approved payload."
+      },
+      {
+        title: "Idempotent Reconciliation over Blind Retries",
+        rationale: "Network timeouts create uncertain outcomes; retrying blindly can submit duplicate applications.",
+        tradeOff: "Requires durable execution state and verification calls.",
+        outcome: "Duplicate applications are prevented after uncertain submissions."
+      }
+    ]
   }
 };

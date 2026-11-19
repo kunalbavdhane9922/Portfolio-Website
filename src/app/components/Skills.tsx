@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
-import { Code, Settings, Globe, Database, Users } from "lucide-react";
+import { Code, Settings, Globe, Database, Users, BrainCircuit } from "lucide-react";
 
 const skillIcons: Record<string, string> = {
   "C": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg",
@@ -20,7 +20,16 @@ const skillIcons: Record<string, string> = {
   "AWS": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
   "Git": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg",
   "GitHub": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
-  "Nginx": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nginx/nginx-original.svg"
+  "Nginx": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nginx/nginx-original.svg",
+  "Spring Boot": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg",
+  "PostgreSQL": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
+  "Qdrant": "https://cdn.simpleicons.org/qdrant/E02E49",
+  "Kafka": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apachekafka/apachekafka-original.svg",
+  "BullMQ": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
+  "Kubernetes": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-original.svg",
+  "LLMs": "https://cdn.simpleicons.org/openai/10A37F",
+  "Sentence Transformers": "https://cdn.simpleicons.org/huggingface/FFD21E",
+  "FAISS": "https://cdn.simpleicons.org/meta/0866FF"
 };
 
 export function Skills() {
@@ -33,17 +42,22 @@ export function Skills() {
     {
       icon: Database,
       title: "Databases",
-      skills: ["MongoDB", "MySQL", "Redis"]
+      skills: ["MongoDB", "MySQL", "Redis", "PostgreSQL", "Qdrant"]
     },
     {
       icon: Globe,
       title: "Frameworks & Libraries",
-      skills: ["React", "Node.js", "Express", "Flask", "FastAPI"]
+      skills: ["React", "Node.js", "Express", "Flask", "FastAPI", "Spring Boot"]
     },
     {
       icon: Settings,
       title: "Tools & Platforms",
-      skills: ["Docker", "AWS", "Git", "GitHub", "Nginx"]
+      skills: ["Docker", "AWS", "Git", "GitHub", "Nginx", "Kubernetes", "Kafka", "BullMQ"]
+    },
+    {
+      icon: BrainCircuit,
+      title: "AI & Information Retrieval",
+      skills: ["LLMs", "RAG", "Agentic Workflows", "BM25", "Sentence Transformers", "FAISS", "Semantic Search"]
     },
     {
       icon: Users,
@@ -58,16 +72,18 @@ export function Skills() {
         <div className="text-center space-y-4 mb-12">
           <h2 className="text-3xl md:text-4xl font-bold">Skills & Competencies</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Core technical stack, databases, frameworks, and leadership skills strictly detailed in my resume.
+            Core technical stack, AI & retrieval systems, databases, frameworks, and leadership skills detailed in my resume.
           </p>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {skillCategories.map((category, index) => {
             const IconComponent = category.icon;
+            // Stretch the final card only when it would otherwise leave an empty grid slot
             const isLastCard = index === skillCategories.length - 1;
+            const spanTwo = isLastCard && skillCategories.length % 3 === 2;
             return (
-              <Card key={index} className={`h-full transition-all hover:shadow-md ${isLastCard ? 'md:col-span-2 lg:col-span-2' : ''}`}>
+              <Card key={index} className={`h-full transition-all hover:shadow-md ${spanTwo ? 'md:col-span-2 lg:col-span-2' : ''}`}>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-3">
                     <IconComponent className="h-5 w-5 text-primary shrink-0" />
@@ -78,7 +94,7 @@ export function Skills() {
                   <div className="flex flex-wrap gap-2.5">
                     {category.skills.map((skill, skillIndex) => {
                       const iconUrl = skillIcons[skill];
-                      const isDarkLogo = ["Express", "Express.js", "Flask", "GitHub", "AWS"].includes(skill);
+                      const isDarkLogo = ["Express", "Express.js", "Flask", "GitHub", "AWS", "Kafka"].includes(skill);
                       return (
                         <div 
                           key={skillIndex} 

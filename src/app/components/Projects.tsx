@@ -25,7 +25,11 @@ const techIcons: Record<string, string> = {
   "SQLAlchemy": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlalchemy/sqlalchemy-original.svg",
   "Python": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
   "Qdrant": "https://cdn.simpleicons.org/qdrant/E02E49",
-  "BullMQ": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg"
+  "BullMQ": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
+  "LLMs": "https://cdn.simpleicons.org/openai/10A37F",
+  "Sentence Transformers": "https://cdn.simpleicons.org/huggingface/FFD21E",
+  "FAISS": "https://cdn.simpleicons.org/meta/0866FF",
+  "Streamlit": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/streamlit/streamlit-original.svg"
 };
 
 export function Projects() {
@@ -40,7 +44,15 @@ export function Projects() {
     }
   };
 
-  const projects = [
+  const projects: Array<{
+    id: string;
+    title: string;
+    description: string;
+    image: string;
+    technologies: string[];
+    github?: string;
+    demo?: string;
+  }> = [
     {
       id: "adaptive-ai-mentor",
       title: "Adaptive AI Mentoring Chrome Extension (Kyrti AI)",
@@ -85,6 +97,27 @@ export function Projects() {
       technologies: ["Python", "FastAPI", "Kafka", "Redis", "MySQL", "Docker", "React"],
       github: "https://github.com/kunalbavdhane9922/Real-Time-Stock-Market-Analytics-Engine",
       demo: "https://github.com/kunalbavdhane9922/Real-Time-Stock-Market-Analytics-Engine"
+    },
+    {
+      id: "jobsignal",
+      title: "JobSignal — Evidence-Gated Job Ranking Engine",
+      description: "Hybrid job retrieval pipeline combining BM25 lexical search with Sentence Transformers and FAISS dense vector search. A qualification-aware ranking layer separates candidate preferences from evidence-backed eligibility, using a three-way Recommend / Needs Verification / Reject disposition evaluated with NDCG@10, Recall@10, and hard-constraint violation rate.",
+      image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=600&h=400&fit=crop",
+      technologies: ["Python", "BM25", "Sentence Transformers", "FAISS", "RAG", "LLMs", "FastAPI", "Streamlit"]
+    },
+    {
+      id: "warrant",
+      title: "Warrant — Cause-Aware Agent Memory Diagnosis & Repair",
+      description: "Agent memory diagnosis pipeline that distinguishes genuine state changes, context-dependent observations, and unreliable information instead of treating every contradiction as an overwrite. Evidence-based conflict resolution uses source reliability, temporal validity, and contextual consistency, with minimal repair that preserves valid historical information.",
+      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=400&fit=crop",
+      technologies: ["Python", "LLMs", "RAG", "Agentic Workflows", "PostgreSQL", "FastAPI"]
+    },
+    {
+      id: "applysafe",
+      title: "ApplySafe — Consent-Bound Application Execution System",
+      description: "Version-bound consent model that ties user authorization to the exact application content and personal-data disclosures approved for submission. Dispatch-time validation detects approval drift, blocking execution when content changes after approval, while idempotent execution reconciliation prevents unsafe retries and duplicate applications.",
+      image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&h=400&fit=crop",
+      technologies: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Docker"]
     }
   ];
 
@@ -161,21 +194,27 @@ export function Projects() {
                     Show Architecture
                   </Button>
 
-                  {/* Secondary Actions: Github and Demo */}
-                  <div className="flex gap-2">
-                    <Button variant="outline" size="sm" className="gap-1.5 flex-1 text-xs border-primary/30 hover:bg-primary/10 transition-colors" asChild>
-                      <a href={project.github} target="_blank" rel="noopener noreferrer">
-                        <Github className="h-3.5 w-3.5" />
-                        View Code
-                      </a>
-                    </Button>
-                    <Button variant="outline" size="sm" className="gap-1.5 flex-1 text-xs border-primary/30 hover:bg-primary/10 transition-colors" asChild>
-                      <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                        <ExternalLink className="h-3.5 w-3.5" />
-                        View Code
-                      </a>
-                    </Button>
-                  </div>
+                  {/* Secondary Actions: Github and Demo (rendered only when a repository link is available) */}
+                  {(project.github || project.demo) && (
+                    <div className="flex gap-2">
+                      {project.github && (
+                        <Button variant="outline" size="sm" className="gap-1.5 flex-1 text-xs border-primary/30 hover:bg-primary/10 transition-colors" asChild>
+                          <a href={project.github} target="_blank" rel="noopener noreferrer">
+                            <Github className="h-3.5 w-3.5" />
+                            View Code
+                          </a>
+                        </Button>
+                      )}
+                      {project.demo && (
+                        <Button variant="outline" size="sm" className="gap-1.5 flex-1 text-xs border-primary/30 hover:bg-primary/10 transition-colors" asChild>
+                          <a href={project.demo} target="_blank" rel="noopener noreferrer">
+                            <ExternalLink className="h-3.5 w-3.5" />
+                            View Code
+                          </a>
+                        </Button>
+                      )}
+                    </div>
+                  )}
                 </div>
               </CardContent>
             </Card>
