@@ -47,7 +47,7 @@ export interface SystemArchitecture {
 export const architecturesData: Record<string, SystemArchitecture> = {
   "adaptive-ai-mentor": {
     id: "adaptive-ai-mentor",
-    title: "Adaptive AI Mentoring Chrome Extension (Kyrti AI)",
+    title: "Adaptive AI Mentoring Chrome Extension",
     subtitle: "Manifest V3 & Offline-First Local Intelligence Architecture",
     badge: "Privacy-Preserving & Learning-First",
     description: "Modular monorepo architecture separating LeetCode SPA route adapters, service worker event brokers, local IndexedDB timeline storage, and privacy-preserving learner state policy engines.",

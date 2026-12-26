@@ -62,7 +62,7 @@ export function Projects() {
   }> = [
     {
       id: "adaptive-ai-mentor",
-      title: "Adaptive AI Mentoring Chrome Extension (Kyrti AI)",
+      title: "Adaptive AI Mentoring Chrome Extension",
       description: "Offline-first, learning-centric Chrome Extension (Manifest V3) for competitive programming platforms like LeetCode. Observes editor telemetry, models learner struggle state, and delivers progressive, non-escalating hints without revealing complete solutions.",
       image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&h=400&fit=crop",
       technologies: ["TypeScript", "React", "Chrome Extension", "IndexedDB", "Node.js"],
