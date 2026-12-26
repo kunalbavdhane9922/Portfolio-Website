@@ -2,7 +2,14 @@ import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
-import { ExternalLink, Github, Network } from "lucide-react";
+import { ExternalLink, Github, Network, FileSearch, Workflow, TextSearch, Boxes, type LucideIcon } from "lucide-react";
+
+const conceptIcons: Record<string, LucideIcon> = {
+  "RAG": FileSearch,
+  "Agentic Workflows": Workflow,
+  "BM25": TextSearch,
+  "Domain-Driven Design": Boxes,
+};
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { ArchitectureModal } from "./ArchitectureModal";
 import { architecturesData, SystemArchitecture } from "../data/architectureData";
@@ -162,19 +169,22 @@ export function Projects() {
                   <div className="flex flex-wrap gap-1.5">
                     {project.technologies.map((tech, techIndex) => {
                       const iconUrl = techIcons[tech];
+                      const ConceptIcon = conceptIcons[tech];
                       const isDarkLogo = ["Express", "Express.js", "Flask", "GitHub", "AWS"].includes(tech);
                       return (
                         <div 
                           key={techIndex} 
                           className="flex items-center gap-1 px-2 py-0.5 bg-secondary/30 border border-border/40 rounded-md text-[11px] font-medium"
                         >
-                          {iconUrl && (
+                          {iconUrl ? (
                             <img 
                               src={iconUrl} 
                               alt={tech} 
                               className={`w-3 h-3 object-contain shrink-0 ${isDarkLogo ? "dark:invert" : ""}`} 
                             />
-                          )}
+                          ) : ConceptIcon ? (
+                            <ConceptIcon className="w-3 h-3 text-primary shrink-0" />
+                          ) : null}
                           <span>{tech}</span>
                         </div>
                       );

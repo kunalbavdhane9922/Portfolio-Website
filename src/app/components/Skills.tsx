@@ -1,5 +1,36 @@
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
-import { Code, Settings, Globe, Database, Users, BrainCircuit } from "lucide-react";
+import {
+  Code,
+  Settings,
+  Globe,
+  Database,
+  Users,
+  BrainCircuit,
+  FileSearch,
+  Workflow,
+  TextSearch,
+  ScanSearch,
+  Mic,
+  Handshake,
+  Compass,
+  MessageSquare,
+  Briefcase,
+  Lightbulb,
+  type LucideIcon,
+} from "lucide-react";
+
+const conceptIcons: Record<string, LucideIcon> = {
+  "RAG": FileSearch,
+  "Agentic Workflows": Workflow,
+  "BM25": TextSearch,
+  "Semantic Search": ScanSearch,
+  "Public Speaking": Mic,
+  "Teamwork": Handshake,
+  "Leadership": Compass,
+  "Communication": MessageSquare,
+  "Management": Briefcase,
+  "Analytical Thinking": Lightbulb,
+};
 
 const skillIcons: Record<string, string> = {
   "C": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg",
@@ -94,19 +125,22 @@ export function Skills() {
                   <div className="flex flex-wrap gap-2.5">
                     {category.skills.map((skill, skillIndex) => {
                       const iconUrl = skillIcons[skill];
+                      const ConceptIcon = conceptIcons[skill];
                       const isDarkLogo = ["Express", "Express.js", "Flask", "GitHub", "AWS", "Kafka"].includes(skill);
                       return (
                         <div 
                           key={skillIndex} 
                           className="flex items-center gap-2.5 px-3.5 py-2 bg-secondary/20 hover:bg-secondary/40 border border-border/50 rounded-lg transition-all duration-200 shadow-sm"
                         >
-                          {iconUrl && (
+                          {iconUrl ? (
                             <img 
                               src={iconUrl} 
                               alt={skill} 
                               className={`w-5 h-5 object-contain shrink-0 ${isDarkLogo ? "dark:invert" : ""}`} 
                             />
-                          )}
+                          ) : ConceptIcon ? (
+                            <ConceptIcon className="w-4 h-4 text-primary shrink-0" />
+                          ) : null}
                           <span className="text-sm font-medium">{skill}</span>
                         </div>
                       );
