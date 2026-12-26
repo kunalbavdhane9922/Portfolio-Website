@@ -161,7 +161,7 @@ export const architecturesData: Record<string, SystemArchitecture> = {
 
   "sovereign-ai": {
     id: "sovereign-ai",
-    title: "Sovereign AI Enterprise Protocol (SAEP)",
+    title: "Sovereign AI Enterprise Protocol (Kyrti AI)",
     subtitle: "AI Workforce Orchestration & Vector Governance Infrastructure",
     badge: "Event-Driven & Vector-Native",
     description: "Multi-tenant AI enterprise orchestration platform supporting decentralized agent workflows, asynchronous prompt streaming, and hybrid relational + vector search persistence.",

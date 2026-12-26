@@ -71,7 +71,7 @@ export function Projects() {
     },
     {
       id: "sovereign-ai",
-      title: "Sovereign AI Enterprise Protocol (SAEP)",
+      title: "Sovereign AI Enterprise Protocol (Kyrti AI)",
       description: "Designing a multi-tenant AI-native enterprise platform supporting AI workforce orchestration and organizational governance. Built event-driven communication patterns using Kafka and semantic persistence layers with PostgreSQL & Qdrant vector retrieval.",
       image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&h=400&fit=crop",
       technologies: ["React", "PostgreSQL", "Qdrant", "Kafka", "Domain-Driven Design"],
