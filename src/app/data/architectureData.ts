@@ -961,5 +961,118 @@ export const architecturesData: Record<string, SystemArchitecture> = {
         outcome: "Duplicate applications are prevented after uncertain submissions."
       }
     ]
+  },
+
+  "universal-db-migrator": {
+    id: "universal-db-migrator",
+    title: "Universal DB Migrator",
+    subtitle: "Offline-First Cross-Engine Schema & Data Migration Desktop App",
+    badge: "Zero Silent Data Loss",
+    description: "Multi-module Java 25 & JavaFX 27 desktop application for migrating schemas and data across MySQL, PostgreSQL, and SQLite with immutable fingerprinted plans, bounded streaming, keyset recovery, and L0–L3 validation.",
+    metrics: [
+      { label: "L0–L3", value: "Verification Tiers", description: "Structural, row counts, chunk checksums, and full value merge-join comparison" },
+      { label: "SHA-256", value: "Plan Fingerprints", description: "Deterministic schema and plan hashes that halt execution on endpoint drift" },
+      { label: "100%", value: "Offline-First", description: "Self-contained Windows runtime via jlink/jpackage with zero network telemetry" }
+    ],
+    nodes: [
+      {
+        id: "javafx-shell",
+        name: "JavaFX Desktop Wizard",
+        type: "client",
+        iconName: "Monitor",
+        protocol: "In-Process UI",
+        tech: "Java 25, JavaFX 27",
+        description: "7-stage guided workflow covering connections, object selection, analysis, mapping review, plan inspection, execution, and validation.",
+        keyFeatures: ["Interactive mapping review", "Live batch progress", "JSON/Markdown report export"]
+      },
+      {
+        id: "planner-engine",
+        name: "Transformation & Planner",
+        type: "service",
+        iconName: "GitBranch",
+        protocol: "Domain SPI",
+        tech: "Java 25, Maven Multi-Module",
+        description: "Classifies every column mapping (Exact, Compatible, Lossy, Manual Review, Unsupported) and builds an immutable fingerprinted plan.",
+        keyFeatures: ["Dependency-ordered DDL", "Lossy mapping approval gates", "Schema drift detection"]
+      },
+      {
+        id: "connector-spi",
+        name: "Connector SPI & SQL Dialects",
+        type: "gateway",
+        iconName: "Database",
+        protocol: "JDBC",
+        tech: "MySQL, PostgreSQL, SQLite",
+        description: "Pluggable inward-dependency connectors for read-only introspection, dialect quoting, DDL generation, and bounded cursor reads.",
+        keyFeatures: ["Session-vault secrets", "TLS downgrade protection", "Normalized metadata model"]
+      },
+      {
+        id: "transfer-recovery",
+        name: "Bounded Transfer & Recovery",
+        type: "queue",
+        iconName: "RefreshCw",
+        protocol: "Keyset Streaming",
+        tech: "SQLite Local Store",
+        description: "Streams rows in bounded batches and persists keyset checkpoints only after each committed batch for safe resume.",
+        keyFeatures: ["Post-commit checkpoints", "ABORT / SKIP_EXISTING policies", "Quarantined row isolation"]
+      },
+      {
+        id: "validation-engine",
+        name: "L0–L3 Validation Engine",
+        type: "service",
+        iconName: "ShieldCheck",
+        protocol: "Merge-Join Comparison",
+        tech: "Java 25, Canonical Digests",
+        description: "Normalizes numeric widening, time zones, and JSON key order to reconcile destination tables up to full value-level comparison.",
+        keyFeatures: ["L0 structural & L1 counts", "L2 chunk checksums", "L3 full value comparison"]
+      }
+    ],
+    flowSteps: [
+      {
+        step: 1,
+        title: "Read-Only Introspection & Classification",
+        description: "Source and target schemas are inspected read-only; every column type mapping is classified with rule provenance.",
+        fromNode: "Connector SPI & SQL Dialects",
+        toNode: "Transformation & Planner",
+        payload: "Normalized SchemaModel + CompatibilityClasses"
+      },
+      {
+        step: 2,
+        title: "Immutable Fingerprinted Plan",
+        description: "User approves any lossy mappings and locks an ordered migration plan stamped with deterministic SHA-256 fingerprints.",
+        fromNode: "JavaFX Desktop Wizard",
+        toNode: "Transformation & Planner",
+        payload: "Approved Plan + Source/Target SHA-256 Fingerprints"
+      },
+      {
+        step: 3,
+        title: "Drift Re-Check & Bounded Streaming",
+        description: "Execution re-verifies endpoint fingerprints before copying rows in bounded batches with post-commit keyset checkpoints.",
+        fromNode: "Transformation & Planner",
+        toNode: "Bounded Transfer & Recovery",
+        payload: "Bounded row batches + keyset checkpoint state"
+      },
+      {
+        step: 4,
+        title: "L0–L3 Value Reconciliation",
+        description: "Destination tables are verified against source data using structural checks, counts, chunk checksums, and value merge-joins.",
+        fromNode: "Bounded Transfer & Recovery",
+        toNode: "L0–L3 Validation Engine",
+        payload: "Redacted JSON/Markdown validation report"
+      }
+    ],
+    decisions: [
+      {
+        title: "Inward-Dependency Multi-Module Architecture",
+        rationale: "Connectors and the JavaFX UI depend on migration-domain and connector-spi, never the reverse.",
+        tradeOff: "Requires explicit SPI contracts across 17 Maven modules.",
+        outcome: "Clean separation between database dialects, planning rules, transfer recovery, and UI."
+      },
+      {
+        title: "Deterministic Plan Fingerprinting & Post-Commit Checkpoints",
+        rationale: "Schema drift or mid-batch crashes during long migrations can silently corrupt or duplicate data.",
+        tradeOff: "Requires re-inspection before execution and keyset-ordered tables for resume.",
+        outcome: "Execution halts on any endpoint drift and resumes cleanly without duplicate or lost rows."
+      }
+    ]
   }
 };

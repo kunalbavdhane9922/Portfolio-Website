@@ -2,13 +2,14 @@ import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
-import { ExternalLink, Github, Network, FileSearch, Workflow, TextSearch, Boxes, type LucideIcon } from "lucide-react";
+import { ExternalLink, Github, Network, FileSearch, Workflow, TextSearch, Boxes, Monitor, type LucideIcon } from "lucide-react";
 
 const conceptIcons: Record<string, LucideIcon> = {
   "RAG": FileSearch,
   "Agentic Workflows": Workflow,
   "BM25": TextSearch,
   "Domain-Driven Design": Boxes,
+  "JavaFX": Monitor,
 };
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { ArchitectureModal } from "./ArchitectureModal";
@@ -36,7 +37,10 @@ const techIcons: Record<string, string> = {
   "LLMs": "/icons/llms.svg",
   "Sentence Transformers": "https://cdn.simpleicons.org/huggingface/FFD21E",
   "FAISS": "https://cdn.simpleicons.org/meta/0866FF",
-  "Streamlit": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/streamlit/streamlit-original.svg"
+  "Streamlit": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/streamlit/streamlit-original.svg",
+  "Java": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg",
+  "SQLite": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg",
+  "Maven": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/maven/maven-original.svg"
 };
 
 export function Projects() {
@@ -125,6 +129,14 @@ export function Projects() {
       description: "Version-bound consent model that ties user authorization to the exact application content and personal-data disclosures approved for submission. Dispatch-time validation detects approval drift, blocking execution when content changes after approval, while idempotent execution reconciliation prevents unsafe retries and duplicate applications.",
       image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&h=400&fit=crop",
       technologies: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Docker"]
+    },
+    {
+      id: "universal-db-migrator",
+      title: "Universal DB Migrator",
+      description: "Offline-first desktop application for moving relational schemas and data across MySQL, PostgreSQL, and SQLite with zero silent data loss. Features deterministic SHA-256 fingerprinted migration plans, bounded-batch streaming with keyset checkpoints, session-vault credential isolation, and L0–L3 structural and value-level verification.",
+      image: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=600&h=400&fit=crop",
+      technologies: ["Java", "JavaFX", "MySQL", "PostgreSQL", "SQLite", "Maven"],
+      github: "https://github.com/kunalbavdhane9922/Data-Migration-Tool"
     }
   ];
 
