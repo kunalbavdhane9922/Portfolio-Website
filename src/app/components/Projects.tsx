@@ -26,7 +26,7 @@ const techIcons: Record<string, string> = {
   "Python": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",
   "Qdrant": "https://cdn.simpleicons.org/qdrant/E02E49",
   "BullMQ": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
-  "LLMs": "https://cdn.simpleicons.org/openai/10A37F",
+  "LLMs": "/icons/llms.svg",
   "Sentence Transformers": "https://cdn.simpleicons.org/huggingface/FFD21E",
   "FAISS": "https://cdn.simpleicons.org/meta/0866FF",
   "Streamlit": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/streamlit/streamlit-original.svg"

@@ -62,7 +62,7 @@ export function Hero() {
                 <p className="text-xl sm:text-2xl text-muted-foreground max-w-lg leading-relaxed">
                   Software Engineer & Full-Stack AI Developer with
                   <span className="inline-flex items-center gap-1.5 px-3 py-0.5 mx-2 rounded-md bg-primary/15 text-primary font-bold border border-primary/30 shadow-sm">
-                    9.41 CGPA
+                    9.44 CGPA
                   </span>
                   @ VIT Pune
                 </p>
@@ -142,7 +142,7 @@ export function Hero() {
             {/* Quick Stats */}
             <div className="grid grid-cols-3 gap-8 pt-8">
               <div className="text-center lg:text-left">
-                <div className="text-2xl md:text-3xl mb-1 font-bold">9.41</div>
+                <div className="text-2xl md:text-3xl mb-1 font-bold">9.44</div>
                 <div className="text-sm text-muted-foreground">CGPA @ VIT Pune</div>
               </div>
               <div className="text-center lg:text-left">

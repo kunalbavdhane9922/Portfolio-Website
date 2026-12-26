@@ -10,7 +10,7 @@ export function Experience() {
       institution: "Vishwakarma Institute of Technology",
       location: "Pune, Maharashtra, India",
       period: "June 2024 - June 2028",
-      description: "Current CGPA: 9.41/10.0. Pursuing Computer Engineering with a strong academic foundation in algorithms, system architecture, and software development.",
+      description: "Current CGPA: 9.44/10.0. Pursuing Computer Engineering with a strong academic foundation in algorithms, system architecture, and software development.",
       highlights: [
         "Data Structures and Algorithms",
         "Operating Systems",
